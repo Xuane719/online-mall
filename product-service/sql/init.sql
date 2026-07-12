@@ -80,3 +80,18 @@ INSERT INTO t_product (name, description, price, stock, image_url, category_id, 
 ('良品铺子 进口零食大礼包', '30种进口零食混搭，节日送礼佳品', 259.00, 350, 'https://picsum.photos/seed/liangpin/400/400', 4, 1),
 ('蒙牛 特仑苏纯牛奶（16盒）', '3.6g优质乳蛋白，源自专属牧场', 79.90, 900, 'https://picsum.photos/seed/deluxe/400/400', 4, 1),
 ('瑞士莲 特醇黑巧克力 70%', 'Lindt 瑞士进口，丝滑细腻，可可含量70%', 89.00, 500, 'https://picsum.photos/seed/lindt/400/400', 4, 1);
+
+-- Seata AT mode undo_log table（product_db 参与 order+product 全局事务，必须有 undo_log）
+CREATE TABLE IF NOT EXISTS undo_log (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    branch_id BIGINT NOT NULL,
+    xid VARCHAR(128) NOT NULL,
+    context VARCHAR(128) NOT NULL,
+    rollback_info LONGBLOB NOT NULL,
+    log_status INT NOT NULL,
+    log_created DATETIME NOT NULL,
+    log_modified DATETIME NOT NULL,
+    ext VARCHAR(128) DEFAULT NULL,
+    PRIMARY KEY (id),
+    UNIQUE KEY ux_undo_log (xid, branch_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

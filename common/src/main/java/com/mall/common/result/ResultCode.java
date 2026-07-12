@@ -2,6 +2,7 @@ package com.mall.common.result;
 
 public enum ResultCode {
     FORBIDDEN(403, "无权限访问"),
+    SERVICE_BUSY(9001, "商品服务繁忙，请稍后重试"),
 
     // 用户相关 1xxx
     USER_NOT_FOUND(1001, "用户不存在"),

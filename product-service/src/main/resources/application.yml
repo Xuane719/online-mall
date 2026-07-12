@@ -19,6 +19,15 @@ spring:
         port: 8719
       eager: true
 
+seata:
+  tx-service-group: mall-tx-group
+  service:
+    vgroup-mapping:
+      mall-tx-group: default
+    grouplist:
+      default: seata:8091
+  enable-auto-data-source-proxy: true
+
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   global-config:

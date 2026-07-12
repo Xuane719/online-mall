@@ -50,7 +50,7 @@ docker-compose up -d --build
 
 ```bash
 # 1. 启动基础设施
-docker-compose up -d mysql nacos sentinel
+docker-compose up -d mysql nacos sentinel seata-server
 
 # 2. 依次启动各微服务
 cd user-service && mvn spring-boot:run

@@ -85,11 +85,14 @@ services:
         condition: service_healthy
       nacos:
         condition: service_healthy
+      seata-server:
+        condition: service_started
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/product_db?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root123
       - SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR=nacos:8848
+      - SEATA_SERVICE_VGROUP-MAPPING_MALL-TX-GROUP=default
 
   order-service:
     build: ./order-service
@@ -101,6 +104,8 @@ services:
         condition: service_healthy
       nacos:
         condition: service_healthy
+      seata-server:
+        condition: service_started
     environment:
       - TZ=Asia/Shanghai
       - JAVA_TOOL_OPTIONS=-Duser.timezone=Asia/Shanghai

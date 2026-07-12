@@ -7,8 +7,8 @@ import com.mall.order.dto.OrderItemDTO;
 import com.mall.order.entity.Order;
 import com.mall.order.entity.OrderItem;
 import com.mall.order.feign.PaymentFeignClient;
-import com.mall.order.feign.ProductFeignClient;
 import com.mall.order.feign.UserFeignClient;
+import com.mall.order.service.ProductFallbackService;
 import com.mall.order.mapper.OrderItemMapper;
 import com.mall.order.mapper.OrderMapper;
 import com.mall.order.service.OrderService;
@@ -34,7 +34,7 @@ public class OrderServiceImpl implements OrderService {
     private final OrderMapper orderMapper;
     private final OrderItemMapper orderItemMapper;
     private final UserFeignClient userFeignClient;
-    private final ProductFeignClient productFeignClient;
+    private final ProductFallbackService productFallbackService;
     private final PaymentFeignClient paymentFeignClient;
 
     @Override
@@ -64,7 +64,9 @@ public class OrderServiceImpl implements OrderService {
             // 获取商品真实信息
             Map<String, Object> productData;
             try {
-                productData = productFeignClient.getProduct(item.getProductId());
+                productData = productFallbackService.getProduct(item.getProductId());
+            } catch (BusinessException be) {
+                throw be;
             } catch (Exception e) {
                 log.error("获取商品失败: productId={}", item.getProductId(), e);
                 throw new BusinessException(ResultCode.PRODUCT_NOT_FOUND);
@@ -76,8 +78,10 @@ public class OrderServiceImpl implements OrderService {
 
             // 扣库存
             try {
-                productFeignClient.deductStock(item.getProductId(),
+                productFallbackService.deductStock(item.getProductId(),
                         Map.of("quantity", item.getQuantity()));
+            } catch (BusinessException be) {
+                throw be;
             } catch (Exception e) {
                 log.error("扣减库存失败: productId={}", item.getProductId(), e);
                 throw new BusinessException(ResultCode.STOCK_INSUFFICIENT);
@@ -158,7 +162,7 @@ public class OrderServiceImpl implements OrderService {
                 new LambdaQueryWrapper<OrderItem>().eq(OrderItem::getOrderId, id));
         for (OrderItem item : items) {
             try {
-                productFeignClient.rollbackStock(item.getProductId(),
+                productFallbackService.rollbackStock(item.getProductId(),
                         Map.of("quantity", item.getQuantity()));
             } catch (Exception e) {
                 log.error("回滚库存失败: productId={}", item.getProductId(), e);
