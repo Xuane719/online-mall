@@ -68,7 +68,7 @@ cd frontend && npm install && npm run dev
 | 服务 | 路径前缀 | 主要接口 |
 |------|---------|---------|
 | 用户服务 | `/api/user/*` | 注册、登录、个人信息 |
-| 商品服务 | `/api/product/*` | 商品CRUD、分类、库存扣减 |
+| 商品服务 | `/api/product/*` | 商品查询、分类、库存扣减 |
 | 订单服务 | `/api/order/*` | 下单、查询、取消 |
 | 支付服务 | `/api/payment/*` | 创建支付 |
 
