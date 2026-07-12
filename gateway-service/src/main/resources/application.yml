@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: nacos:8848
+    sentinel:
+      transport:
+        dashboard: sentinel:8858
+        port: 8719
+      eager: true
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+jwt:
+  secret: ${JWT_SECRET:online-mall-jwt-secret-key-2026-very-long-secret-key-for-security}
+  # 不需要鉴权的路径（逗号分隔）
+  exclude-paths: /api/user/login,/api/user/register,/api/product/list,/api/product/categories,/api/product/*
